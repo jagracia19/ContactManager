@@ -47,13 +47,6 @@ public class UpdateContactMenu : Menu
             lastName = contact.LastName;
         }
 
-        UserInterface.Write($"Email ({contact.Email}): ");
-        string? email = UserInterface.ReadLine();
-        if ((email == null) || (email.Length == 0))
-        {
-            email = contact.Email;
-        }
-
         UserInterface.Write($"Phone ({contact.Phone}): ");
         string? phone = UserInterface.ReadLine();
         if ((phone == null) || (phone.Length == 0))
@@ -61,6 +54,13 @@ public class UpdateContactMenu : Menu
             phone = contact.Phone;
         }
 
+        UserInterface.Write($"Email ({contact.Email}): ");
+        string? email = UserInterface.ReadLine();
+        if ((email == null) || (email.Length == 0))
+        {
+            email = contact.Email;
+        }
+        
         if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) ||
             string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(phone))
         {
@@ -68,7 +68,7 @@ public class UpdateContactMenu : Menu
             return;
         }
 
-        var updateContact = new Contact(contactId, firstName.Trim(), lastName.Trim(), email.Trim(), phone.Trim());
+        var updateContact = new Contact(contactId, firstName.Trim(), lastName.Trim(), phone.Trim(), email.Trim());
         Repository.UpdateContact(updateContact);
 
         UserInterface.WriteLine("Contact update successfully!");

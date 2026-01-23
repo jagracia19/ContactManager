@@ -18,10 +18,10 @@ public class AddContactMenu : Menu
         string? firstName = UserInterface.ReadLine();
         UserInterface.Write("Last Name: ");
         string? lastName = UserInterface.ReadLine();
-        UserInterface.Write("Email: ");
-        string? email = UserInterface.ReadLine();
         UserInterface.Write("Phone: ");
         string? phone = UserInterface.ReadLine();
+        UserInterface.Write("Email: ");
+        string? email = UserInterface.ReadLine();
         if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) ||
             string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(phone))
         {
@@ -31,7 +31,7 @@ public class AddContactMenu : Menu
 
         int newId = Repository.GetNextContactId();
 
-        var newContact = new Contact(newId, firstName.Trim(), lastName.Trim(), email.Trim(), phone.Trim());
+        var newContact = new Contact(newId, firstName.Trim(), lastName.Trim(), phone.Trim(), email.Trim());
         Repository.CreateContact(newContact);
 
         UserInterface.WriteLine("Contact added successfully!");
