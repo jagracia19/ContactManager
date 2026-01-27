@@ -83,10 +83,10 @@ public class FakeRepository : IRepository
 {
     public readonly List<Contact> contacts = new List<Contact>();
 
-    public int GetNextContactId()
+    private int GetNextContactId()
     {
-        var maxId = contacts.Count == 0 ? 0 : contacts.Max(c => c.Id);
-        return maxId + 1;
+        var maxId = contacts.Max(c => c.Id);
+        return maxId.HasValue ? maxId.Value + 1 : 1;
     }
 
     public void CreateContact(Contact contact)

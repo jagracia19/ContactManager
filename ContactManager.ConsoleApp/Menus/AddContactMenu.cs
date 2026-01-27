@@ -29,9 +29,7 @@ public class AddContactMenu : Menu
             return;
         }
 
-        int newId = Repository.GetNextContactId();
-
-        var newContact = new Contact(newId, firstName.Trim(), lastName.Trim(), phone.Trim(), email.Trim());
+        var newContact = new Contact(null, firstName.Trim(), lastName.Trim(), phone.Trim(), email.Trim());
         Repository.CreateContact(newContact);
 
         UserInterface.WriteLine("Contact added successfully!");

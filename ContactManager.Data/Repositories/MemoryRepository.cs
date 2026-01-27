@@ -6,15 +6,24 @@ public class MemoryRepository : IRepository
 {
     private readonly List<Contact> contacts = new List<Contact>();
 
-    public int GetNextContactId()
+    private int GetNextContactId()
     {
-        var maxId = contacts.Count == 0 ? 0 : contacts.Max(c => c.Id);
-        return maxId + 1;
+        int? maxId = contacts.Max(c => c.Id);
+        return maxId.HasValue ? maxId.Value + 1 : 1;
     }
 
     public void CreateContact(Contact contact)
     {
-        // TODO: check for duplicate Id
+        // assigned id if necessary
+        if (!contact.Id.HasValue)
+        {
+            contact.Id = GetNextContactId();
+        }
+        else
+        {
+            // TODO: check for duplicate Id
+        }
+
         contacts.Add(contact);
     }
 

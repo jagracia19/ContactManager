@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactManager.UserInterfac
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactManager.Tests", "ContactManager.Tests\ContactManager.Tests.csproj", "{A5BF0157-E9B5-4D6C-B901-54058D07EDDC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactManager.Db", "ContactManager.Db\ContactManager.Db.csproj", "{AFA6A3A0-693A-4F72-AE87-637ADB569354}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{A5BF0157-E9B5-4D6C-B901-54058D07EDDC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A5BF0157-E9B5-4D6C-B901-54058D07EDDC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A5BF0157-E9B5-4D6C-B901-54058D07EDDC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AFA6A3A0-693A-4F72-AE87-637ADB569354}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFA6A3A0-693A-4F72-AE87-637ADB569354}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFA6A3A0-693A-4F72-AE87-637ADB569354}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFA6A3A0-693A-4F72-AE87-637ADB569354}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

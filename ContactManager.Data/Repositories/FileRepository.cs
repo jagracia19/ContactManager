@@ -6,6 +6,11 @@ public class FileRepository : IRepository
 {
     private readonly List<Contact> contacts = new List<Contact>();
     private readonly string filePath;
+        private int GetNextContactId()
+    {
+        int? maxId = contacts.Max(c => c.Id);
+        return maxId.HasValue ? maxId.Value + 1 : 1;
+    }
 
     private void SaveToFile()
     {
@@ -38,9 +43,16 @@ public class FileRepository : IRepository
 
     public void CreateContact(Contact contact)
     {
-        // TODO: check for duplicate Id
-        contacts.Add(contact);
+        if (!contact.Id.HasValue)
+        {
+            contact.Id = GetNextContactId();
+        }
+        else
+        {
+            // TODO: check for duplicate Id
+        }
 
+        contacts.Add(contact);
         SaveToFile();
     }
 
@@ -53,14 +65,7 @@ public class FileRepository : IRepository
         }
 
         SaveToFile();
-    }
-
-    public int GetNextContactId()
-    {
-        int maxId = 0;
-        maxId = contacts.Max(c => c.Id);
-        return maxId + 1;
-    }
+    }  
 
     public IEnumerable<Contact> ReadContactAll()
     {
